@@ -10,6 +10,5 @@ public class Meat extends PremiumTopping{
 
     @Override
     public BigDecimal getPrice() {
-        return super.getPrice();
     }
 }

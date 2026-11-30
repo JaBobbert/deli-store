@@ -4,12 +4,14 @@ import java.math.BigDecimal;
 
 public class RegularTopping extends Topping {
 
-    public RegularTopping(String size, String name) {
-        super(size, name);
+    public RegularTopping(String name) {
+        super(name);
     }
 
     @Override
     public BigDecimal getPrice() {
-        return super.getPrice();
+        return BigDecimal.ZERO;
     }
+
+
 }
