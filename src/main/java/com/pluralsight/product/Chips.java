@@ -11,7 +11,7 @@ public class Chips extends Product{
 
     @Override
     public BigDecimal getPrice() {
-        return super.getPrice();
+        return BigDecimal.valueOf(1.50);
     }
 
     public String getName() {
