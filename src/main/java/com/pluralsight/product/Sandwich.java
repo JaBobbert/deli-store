@@ -17,6 +17,10 @@ public class Sandwich extends Product{
         this.isToasted = isToasted;
     }
 
+    public Sandwich(String size){
+        this.size = size;
+    }
+
     public String getBreadType() {
         return breadType;
     }

@@ -1,4 +1,16 @@
 package com.pluralsight.toppings;
 
-public class Sauce {
+import java.math.BigDecimal;
+
+public class Sauce extends Topping{
+    public Sauce(String size, String name) {
+        super(size, name);
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return super.getPrice();
+    }
+
+
 }
