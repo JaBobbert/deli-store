@@ -5,23 +5,21 @@ import com.pluralsight.toppings.Topping;
 import java.math.BigDecimal;
 
 public abstract class PremiumTopping extends Topping {
-    private boolean Xtra;
+    private boolean extra;
 
-    public PremiumTopping(String size, String name, boolean xtra) {
-        super(size, name);
-        Xtra = xtra;
+    public PremiumTopping(String name, boolean extra) {
+        super(name);
+        this.extra = extra;
     }
 
-    public boolean isXtra() {
-        return Xtra;
+    public boolean isExtra() {
+        return extra;
     }
 
-    public void setXtra(boolean xtra) {
-        Xtra = xtra;
+    public void setExtra(boolean extra) {
+        extra = extra;
     }
 
     @Override
-    public BigDecimal getPrice() {
-        return super.getPrice();
-    }
+    public abstract BigDecimal getPrice();
 }

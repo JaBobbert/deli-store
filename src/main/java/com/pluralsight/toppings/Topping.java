@@ -1,14 +1,14 @@
 package com.pluralsight.toppings;
 
+import com.pluralsight.product.Priceable;
 import com.pluralsight.product.Sandwich;
 
 import java.math.BigDecimal;
 
-public abstract class Topping extends Sandwich {
+public abstract class Topping implements Priceable {
     private String name;
 
-    public Topping(String size, String name) {
-        super(size);
+    public Topping(String name){
         this.name = name;
     }
 
@@ -21,7 +21,5 @@ public abstract class Topping extends Sandwich {
     }
 
     @Override
-    public BigDecimal getPrice() {
-        return super.getPrice();
-    }
+    public abstract BigDecimal getPrice();
 }

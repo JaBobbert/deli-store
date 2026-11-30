@@ -18,4 +18,5 @@ public abstract class Product implements Priceable{
     public BigDecimal getPrice() {
         return null;
     }
+
 }

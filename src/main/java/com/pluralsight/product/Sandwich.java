@@ -15,10 +15,7 @@ public class Sandwich extends Product{
         this.breadType = breadType;
         this.size = size;
         this.isToasted = isToasted;
-    }
-
-    public Sandwich(String size){
-        this.size = size;
+        this.toppings = new ArrayList<>();
     }
 
     public String getBreadType() {
@@ -46,10 +43,21 @@ public class Sandwich extends Product{
     }
 
     public void addTopping(Topping topping){
+        toppings.add(topping);
 
     }
 
     public BigDecimal getPrice(){
         return BigDecimal.ZERO;
+    }
+
+    @Override
+    public String toString() {
+        if (isToasted){
+            return breadType + "is " + size + "\" and is toasted";
+        }
+        else{
+            return breadType + "is " + size + "\" and is not toasted";
+        }
     }
 }
