@@ -7,7 +7,7 @@ import com.pluralsight.product.Product;
 import java.util.Scanner;
 
 public class UserInterface {
-    private Scanner scan;
+    private Scanner scan = new Scanner(System.in);
     private Order order = new Order();
 
     public void displayHomeScreen(){
@@ -53,7 +53,7 @@ public class UserInterface {
             System.out.println(product.getPrice());
         }
 
-        System.out.println("Total: " + order.getTotal());
+        System.out.println("Total: $" + order.getTotal());
     }
 
    public void addDrink() {

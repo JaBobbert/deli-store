@@ -42,4 +42,9 @@ public class Drink extends Product{
     public void setSize(String size) {
         this.size = size;
     }
+
+    @Override
+    public String toString() {
+        return  flavor + " " + size;
+    }
 }
