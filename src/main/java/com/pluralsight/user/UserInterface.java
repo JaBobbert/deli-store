@@ -1,22 +1,47 @@
 package com.pluralsight.user;
 
 import com.pluralsight.product.Product;
+import com.pluralsight.product.Sandwich;
 
 import java.util.Scanner;
 
 public class UserInterface {
+    private Scanner scan;
+    private Order order = new Order();
 
     public void displayHomeScreen(){
-        Scanner scan = new Scanner(System.in);
-        System.out.println("Welcome to BOB's(Bread or Bread) my special deli store. ");
-        System.out.println("0. Exit." +
-                "\n1. Create a Sandwich." +
-                "\n2. Add Drink." +
-                "\n3. Add Chips." +
-                "\n4. CheckOut.");
-        String choice = scan.nextLine();
+        boolean done = false;
+        while (!done) {
+            System.out.println("Welcome to BOB's(Bread or Bread) my special deli store. ");
+            System.out.println("0. Exit." +
+                    "\n1. Create a Sandwich." +
+                    "\n2. Add Drink." +
+                    "\n3. Add Chips." +
+                    "\n4. CheckOut.");
+            System.out.print("Your choice: ");
+            String choice = scan.nextLine();
 
-      //Methods for each choice selected
+            switch (choice) {
+                case "0":
+                    done = true;
+                    break;
+                case "1":
+                    addSandwich();
+                    break;
+                case "2":
+                    addDrink();
+                    break;
+                case "3":
+                    addChips();
+                    break;
+                case "4":
+                    displayOrder(order);
+                    break;
+                default:
+                    System.out.println("Not a valid option. Sorry try again.");
+            }
+            //Methods for each choice selected
+        }
     }
 
     public void displayOrder(Order order){
@@ -29,5 +54,41 @@ public class UserInterface {
 
         System.out.println("Total: " + order.getTotal());
     }
+
+   public void addDrink() {
+       System.out.println("Avaiable Drinks");
+       System.out.println("1. Pepsi");
+       System.out.println("2. Root Beer");
+       System.out.println("3. Coke");
+       System.out.println("4. Sprite");
+       System.out.println("5. Fanta");
+       System.out.println("6. Mtn Dew");
+
+       System.out.print("Choose a drink: ");
+       String choice = scan.nextLine();
+
+       String flavor = "";//Stores to empty for the drink to be replacing it.
+       switch (choice) {
+           case "1":
+               flavor = "Pepsi";
+               break;
+           case "2":
+               flavor = "Root Beer";
+               break;
+           case "3":
+               flavor = "Coke";
+               break;
+           case "4":
+               flavor = "Sprite";
+               break;
+           case "5":
+               flavor = "Fant";
+               break;
+           case "6":
+               flavor = "Mtn Dew";
+               break;
+       }
+
+   }
 
 }
