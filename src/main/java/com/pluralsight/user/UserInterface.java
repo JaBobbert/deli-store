@@ -1,5 +1,6 @@
 package com.pluralsight.user;
 
+import com.pluralsight.product.Chips;
 import com.pluralsight.product.Drink;
 import com.pluralsight.product.Product;
 
@@ -26,7 +27,7 @@ public class UserInterface {
                     done = true;
                     break;
                 case "1":
-                    addSandwich();
+                    //addSandwich();
                     break;
                 case "2":
                     addDrink();
@@ -120,6 +121,50 @@ public class UserInterface {
        order.addProduct(drink);
 
        System.out.println("A "+ size + " " + flavor + " added to your order.");
+   }
+
+   public void addChips(){
+           System.out.println("Avaiable Chips:");
+           System.out.println("1. SunChips");
+           System.out.println("2. Doritos");
+           System.out.println("3. Lay's");
+           System.out.println("4. Pringles");
+           System.out.println("5. Takis");
+           System.out.println("6. Frito's");
+
+           System.out.print("Choose some chips ");
+           String name = scan.nextLine();
+
+           String flavor = "";
+           switch (name) {
+               case "1":
+                   flavor = "SunChips";
+                   break;
+               case "2":
+                   flavor = "Doritos";
+                   break;
+               case "3":
+                   flavor = "Lay's";
+                   break;
+               case "4":
+                   flavor = "Pringles";
+                   break;
+               case "5":
+                   flavor = "Takis";
+                   break;
+               case "6":
+                   flavor = "Frito's";
+                   break;
+               default:
+                   System.out.println("Invalid chip choice.");
+                   return;
+           }
+
+           Chips chips = new Chips(flavor);
+           order.addProduct(chips);
+
+           System.out.println(chips + " was added to your order.");
+
    }
 
 }
