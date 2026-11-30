@@ -1,7 +1,7 @@
 package com.pluralsight.user;
 
+import com.pluralsight.product.Drink;
 import com.pluralsight.product.Product;
-import com.pluralsight.product.Sandwich;
 
 import java.util.Scanner;
 
@@ -56,7 +56,7 @@ public class UserInterface {
     }
 
    public void addDrink() {
-       System.out.println("Avaiable Drinks");
+       System.out.println("Avaiable Drinks:");
        System.out.println("1. Pepsi");
        System.out.println("2. Root Beer");
        System.out.println("3. Coke");
@@ -82,13 +82,44 @@ public class UserInterface {
                flavor = "Sprite";
                break;
            case "5":
-               flavor = "Fant";
+               flavor = "Fanta";
                break;
            case "6":
                flavor = "Mtn Dew";
                break;
+           default:
+               System.out.println("Invalid drink choice.");
+               return;
        }
 
+       System.out.println("Choose a size:");
+       System.out.println("1. Small");
+       System.out.println("2. Medium");
+       System.out.println("2. Large");
+
+       System.out.print("Your choice: ");
+       String sizeChoice = scan.nextLine();
+
+       String size = "";//Stores an empty if the size isn't answered
+
+       switch (sizeChoice) {
+           case "1":
+               size = "Small";
+               break;
+           case "2":
+               size = "Medium";
+               break;
+           case "3":
+               size = "Large";
+               break;
+           default:
+               System.out.println("Invalid size.");
+               return;
+       }
+       Drink drink = new Drink(flavor, size);
+       order.addProduct(drink);
+
+       System.out.println("A "+ size + " " + flavor + " added to your order.");
    }
 
 }
