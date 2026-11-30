@@ -1,4 +1,15 @@
 package com.pluralsight.premium;
 
-public class Cheese {
+import java.math.BigDecimal;
+
+public class Cheese extends PremiumTopping{
+
+    public Cheese(String size, String name, boolean xtra) {
+        super(size, name, xtra);
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return super.getPrice();
+    }
 }
