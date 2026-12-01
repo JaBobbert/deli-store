@@ -13,5 +13,8 @@ public class RegularTopping extends Topping {
         return BigDecimal.ZERO;
     }
 
-
+    @Override
+    public String toString() {
+        return super.toString();
+    }
 }

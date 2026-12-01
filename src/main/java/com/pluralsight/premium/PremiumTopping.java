@@ -30,4 +30,8 @@ public abstract class PremiumTopping extends Topping {
         return BigDecimal.ZERO;
     }
 
+    @Override
+    public String toString() {
+        return getName() + " $" + getPrice();
+    }
 }

@@ -45,6 +45,6 @@ public class Drink extends Product{
 
     @Override
     public String toString() {
-        return  flavor + " " + size;
+        return  flavor + " " + size + " $" + getPrice();
     }
 }

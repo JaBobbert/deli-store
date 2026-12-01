@@ -42,6 +42,7 @@ public class UserInterface {
     public void displayOrderScreen(){
         boolean done = false;
         while (!done) {
+            System.out.println();
             displayOrder(order);
             System.out.println("0. Exit." +
                     "\n1. Create a Sandwich." +
@@ -88,7 +89,7 @@ public class UserInterface {
         System.out.println("Your Order");
         for (Product product : order.getProducts()) {
             System.out.print(product.getName());
-            System.out.println(" -$" + product.getPrice());
+            System.out.println(" $" + product.getPrice());
             }
     }
 
@@ -172,11 +173,11 @@ public class UserInterface {
         boolean isToasted = false;
 
         if (toasted.equalsIgnoreCase("Y")){
-            System.out.println(breadType + "is toasted");
+            System.out.println("Your bread is toasted");
             isToasted = true;
         }
         else if (toasted.equalsIgnoreCase("N")){
-            System.out.println(breadType + "is not toasted");
+            System.out.println("Your bread is not toasted");
             isToasted = false;
         }
         else {
@@ -380,8 +381,7 @@ public class UserInterface {
 
             switch (meatChoice) {
                 case "0":
-                    isDone = true;
-                    break;
+                    return;
                 case "1":
                     meatsName = "Steak";
                     break;
@@ -446,8 +446,7 @@ public class UserInterface {
 
            switch (cheeseChoice) {
                case "0":
-                   isDone = true;
-                   break;
+                   return;
                case "1":
                    cheeseName = "American";
                    break;

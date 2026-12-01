@@ -1,5 +1,6 @@
 package com.pluralsight.product;
 
+import com.pluralsight.premium.PremiumTopping;
 import com.pluralsight.toppings.Topping;
 
 import java.math.BigDecimal;
@@ -10,6 +11,7 @@ public class Sandwich extends Product{
     private String size;
     private boolean isToasted;
     private ArrayList<Topping> toppings;
+    private ArrayList<PremiumTopping> premiumToppings = new ArrayList<>();
 
     public Sandwich(String breadType, String size, boolean isToasted) {
         this.breadType = breadType;
@@ -48,7 +50,13 @@ public class Sandwich extends Product{
     }
 
     public BigDecimal getPrice(){
-        return BigDecimal.ZERO;
+        BigDecimal total = super.getPrice();
+
+        for (PremiumTopping premiumTopping : premiumToppings){
+            total = total.add(premiumTopping.getPrice());
+        }
+
+        return total;
     }
 
     @Override

@@ -36,4 +36,9 @@ public class Cheese extends PremiumTopping{
                     return BigDecimal.ZERO;
             }
     }
+
+    @Override
+    public String toString() {
+        return super.toString();
+    }
 }
