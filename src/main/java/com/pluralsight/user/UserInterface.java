@@ -9,13 +9,38 @@ import java.util.Scanner;
 
 public class UserInterface {
     private Scanner scan = new Scanner(System.in);
-    private Order order = new Order();
+    Order order = new Order();
+
+    public void displayHomeScreen(){
+        boolean done = false;
+
+        while(!done){
+            System.out.println("Welcome to BOB's(Bread or Bread) my special deli store. ");
+            System.out.println("0. Exit");
+            System.out.println("1. New Order");
+            System.out.println("Your choice: ");
+
+            String choice = scan.nextLine();
+
+            switch (choice){
+                case "0":
+                    System.out.println("Thank you for visiting!");
+                    break;
+                case "1":
+                    displayOrderScreen();
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        }
+    }
 
 
     public void displayOrderScreen(){
         boolean done = false;
         while (!done) {
-            System.out.println("Welcome to BOB's(Bread or Bread) my special deli store. ");
+            displayOrder(order);
             System.out.println("0. Exit." +
                     "\n1. Create a Sandwich." +
                     "\n2. Add Drink." +
@@ -42,7 +67,7 @@ public class UserInterface {
                     removeItem(order);
                     break;
                 case "5":
-                    displayOrder(order);
+                    checkout();
                     break;
                 default:
                     System.out.println("Not a valid option. Sorry try again.");
@@ -52,25 +77,39 @@ public class UserInterface {
     }
 
     public void displayOrder(Order order) {
+
+        if (order.getProducts().isEmpty()){
+            System.out.println("Your order is empty currently.");
+            return;
+        }
+
+        System.out.println("Your Order");
+        for (Product product : order.getProducts()) {
+            System.out.print(product.getName());
+            System.out.println(" -$" + product.getPrice());
+            }
+    }
+
+    public void checkout() {
+        displayOrder(order);
+        System.out.println("Total: $" + order.getTotal());
         System.out.println("Would you like to confirm or cancel?");
         System.out.println("1. Confirm");
         System.out.println("Any other answers is Cancel");
         String choice = scan.nextLine();
 
         if (choice.equals("1")) {
-            System.out.println("Your Order");
-
-            for (Product product : order.getProducts()) {
-                System.out.println(product.getName());
-                System.out.println(product.getPrice());
-            }
-
-            System.out.println("Total: $" + order.getTotal());
+            System.out.println("Creating the receipt");
+            //receiptCreator();
+            order = new Order();
         }
-        else {
-            System.out.println("Okay come back whenever you are ready to checkout.");
+        else if(choice.equals("0")){
+            order = new Order();
+            System.out.println("Order has been canceled.");
         }
-
+        else{
+            System.out.println("Invalid choice.");
+        }
     }
 
     public void addSandwich(){
@@ -104,7 +143,7 @@ public class UserInterface {
         System.out.println("Choose a size:");
         System.out.println("1. Small");
         System.out.println("2. Medium");
-        System.out.println("2. Large");
+        System.out.println("3. Large");
 
         System.out.print("Your choice: ");
         String sizeChoice = scan.nextLine();
@@ -138,12 +177,13 @@ public class UserInterface {
 
         }
         Sandwich sandwich = new Sandwich(breadType, size, isToasted);
-        order.addProduct(sandwich);
 
         boolean complete = false;
-        while (complete){
+        while (!complete){
             System.out.println("Toppings for the sandwich");
         }
+        order.addProduct(sandwich);
+
     }
 
    public void addDrink() {
@@ -259,19 +299,30 @@ public class UserInterface {
 
    public void removeItem(Order order){
        System.out.println("what item would you like to remove?");
+       int number = 1;
        for (Product product : order.getProducts()) {
-           System.out.println(order.getName());
-
+           System.out.println(number + ". " +  product.getName());
+           number++;
        }
 
            System.out.println("Your choice: ");
            String choice = scan.nextLine();
-           if (choice.equalsIgnoreCase(order.getName())) {
-               System.out.println(order.getProducts() + " has been removed");
-               order.removeProduct(order);
+           try {
+               int itemNumber = Integer.parseInt(choice);
+
+               if(itemNumber >= 1 && itemNumber <= order.getProducts().size()){
+                   Product product = order.getProducts().get(itemNumber - 1);
+                   order.removeProduct(product);
+
+                   System.out.println(product.getName() + " has been removed.");
+               }
+               else {
+                   System.out.println("Invalid item number.");
+               }
            }
-
-
+           catch (NumberFormatException e) {
+               System.out.println("Please enter a number only.");
+           }
    }
 
 }
