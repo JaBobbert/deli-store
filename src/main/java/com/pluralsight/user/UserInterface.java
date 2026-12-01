@@ -27,6 +27,7 @@ public class UserInterface {
 
             switch (choice){
                 case "0":
+                    done = true;
                     System.out.println("Thank you for visiting!");
                     break;
                 case "1":
@@ -89,7 +90,7 @@ public class UserInterface {
 
         System.out.println("Your Order");
         for (Product product : order.getProducts()) {
-            System.out.print(product.getName());
+            System.out.print(product);
             System.out.println(" $" + product.getPrice());
             }
     }
@@ -219,8 +220,8 @@ public class UserInterface {
                     System.out.println("Invalid topping choice.");
                     break;
             }
-            order.addProduct(sandwich);
         }
+        order.addProduct(sandwich);
     }
 
    public void addDrink() {

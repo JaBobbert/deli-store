@@ -77,11 +77,15 @@ public class Sandwich extends Product{
 
     @Override
     public String toString() {
+        String description = size + " " + breadType + " sandwich";
+
         if (isToasted){
-            return breadType + "is " + size + "\" and is toasted";
+            description += " toasted";
         }
-        else{
-            return breadType + "is " + size + "\" and is not toasted";
+
+        for (Topping topping : toppings) {
+            description += ", " + topping.getName();
         }
+        return description;
     }
 }
