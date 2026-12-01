@@ -12,13 +12,13 @@ public class Meat extends PremiumTopping{
     public BigDecimal getPrice() {
         if (isExtra()){
             if(getSize().equalsIgnoreCase("small")){
-                BigDecimal.valueOf(1.50);
+                return BigDecimal.valueOf(1.50);
             }
             else if(getSize().equalsIgnoreCase("medium")){
-                BigDecimal.valueOf(3);
+                return BigDecimal.valueOf(3);
             }
             else if (getSize().equalsIgnoreCase("large")){
-                BigDecimal.valueOf(4.5);
+                return BigDecimal.valueOf(4.5);
             }
             return BigDecimal.ZERO;
 
@@ -26,13 +26,13 @@ public class Meat extends PremiumTopping{
         else{
             {
                 if(getSize().equalsIgnoreCase("small")){
-                    BigDecimal.valueOf(1);
+                    return BigDecimal.valueOf(1);
                 }
                 else if(getSize().equalsIgnoreCase("medium")){
-                    BigDecimal.valueOf(2);
+                    return BigDecimal.valueOf(2);
                 }
                 else if (getSize().equalsIgnoreCase("large")){
-                    BigDecimal.valueOf(3);
+                    return BigDecimal.valueOf(3);
                 }
                 return BigDecimal.ZERO;
              }
@@ -41,6 +41,6 @@ public class Meat extends PremiumTopping{
 
     @Override
     public String toString() {
-        return super.toString();
+        return getName();
     }
 }
