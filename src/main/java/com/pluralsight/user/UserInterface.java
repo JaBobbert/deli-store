@@ -3,6 +3,7 @@ package com.pluralsight.user;
 import com.pluralsight.product.Chips;
 import com.pluralsight.product.Drink;
 import com.pluralsight.product.Product;
+import com.pluralsight.product.Sandwich;
 
 import java.util.Scanner;
 
@@ -10,7 +11,8 @@ public class UserInterface {
     private Scanner scan = new Scanner(System.in);
     private Order order = new Order();
 
-    public void displayHomeScreen(){
+
+    public void displayOrderScreen(){
         boolean done = false;
         while (!done) {
             System.out.println("Welcome to BOB's(Bread or Bread) my special deli store. ");
@@ -18,7 +20,8 @@ public class UserInterface {
                     "\n1. Create a Sandwich." +
                     "\n2. Add Drink." +
                     "\n3. Add Chips." +
-                    "\n4. CheckOut.");
+                    "\n4. Remove any item" +
+                    "\n5. CheckOut.");
             System.out.print("Your choice: ");
             String choice = scan.nextLine();
 
@@ -27,7 +30,7 @@ public class UserInterface {
                     done = true;
                     break;
                 case "1":
-                    //addSandwich();
+                    addSandwich();
                     break;
                 case "2":
                     addDrink();
@@ -36,6 +39,9 @@ public class UserInterface {
                     addChips();
                     break;
                 case "4":
+                    removeItem(order);
+                    break;
+                case "5":
                     displayOrder(order);
                     break;
                 default:
@@ -45,15 +51,99 @@ public class UserInterface {
         }
     }
 
-    public void displayOrder(Order order){
-        System.out.println("Your Order");
+    public void displayOrder(Order order) {
+        System.out.println("Would you like to confirm or cancel?");
+        System.out.println("1. Confirm");
+        System.out.println("Any other answers is Cancel");
+        String choice = scan.nextLine();
 
-        for (Product product : order.getProducts()){
-            System.out.println(product.getName());
-            System.out.println(product.getPrice());
+        if (choice.equals("1")) {
+            System.out.println("Your Order");
+
+            for (Product product : order.getProducts()) {
+                System.out.println(product.getName());
+                System.out.println(product.getPrice());
+            }
+
+            System.out.println("Total: $" + order.getTotal());
+        }
+        else {
+            System.out.println("Okay come back whenever you are ready to checkout.");
         }
 
-        System.out.println("Total: $" + order.getTotal());
+    }
+
+    public void addSandwich(){
+        System.out.println("What Bread type would you like?");
+        System.out.println("1. White");
+        System.out.println("2. Wheat");
+        System.out.println("3. Rye");
+        System.out.println("4. wrap");
+        System.out.print("Choose a drink: ");
+        String choice = scan.nextLine();
+
+        String breadType = "";//Stores to empty for the drink to be replacing it.
+        switch (choice) {
+            case "1":
+                breadType = "White";
+                break;
+            case "2":
+                breadType = "Wheat";
+                break;
+            case "3":
+                breadType = "Rye";
+                break;
+            case "4":
+                breadType = "Wrap";
+                break;
+            default:
+                System.out.println("Invalid Bread type choice.");
+                return;
+        }
+
+        System.out.println("Choose a size:");
+        System.out.println("1. Small");
+        System.out.println("2. Medium");
+        System.out.println("2. Large");
+
+        System.out.print("Your choice: ");
+        String sizeChoice = scan.nextLine();
+
+        String size = "";//Stores an empty if the size isn't answered
+
+        switch (sizeChoice) {
+            case "1":
+                size = "Small";
+                break;
+            case "2":
+                size = "Medium";
+                break;
+            case "3":
+                size = "Large";
+                break;
+            default:
+                System.out.println("Invalid size.");
+                return;
+        }
+
+        System.out.println("Would you like it toasted?(Y/N)");
+        String toasted = scan.nextLine();
+        boolean isToasted = false;
+
+        if (toasted.equalsIgnoreCase("Y")){
+            isToasted = true;
+        }
+        else{
+            System.out.println("I'll take that as don't toast it?");
+
+        }
+        Sandwich sandwich = new Sandwich(breadType, size, isToasted);
+        order.addProduct(sandwich);
+
+        boolean complete = false;
+        while (complete){
+            System.out.println("Toppings for the sandwich");
+        }
     }
 
    public void addDrink() {
@@ -96,7 +186,7 @@ public class UserInterface {
        System.out.println("Choose a size:");
        System.out.println("1. Small");
        System.out.println("2. Medium");
-       System.out.println("2. Large");
+       System.out.println("3. Large");
 
        System.out.print("Your choice: ");
        String sizeChoice = scan.nextLine();
@@ -164,6 +254,23 @@ public class UserInterface {
            order.addProduct(chips);
 
            System.out.println(chips + " was added to your order.");
+
+   }
+
+   public void removeItem(Order order){
+       System.out.println("what item would you like to remove?");
+       for (Product product : order.getProducts()) {
+           System.out.println(order.getName());
+
+       }
+
+           System.out.println("Your choice: ");
+           String choice = scan.nextLine();
+           if (choice.equalsIgnoreCase(order.getName())) {
+               System.out.println(order.getProducts() + " has been removed");
+               order.removeProduct(order);
+           }
+
 
    }
 
