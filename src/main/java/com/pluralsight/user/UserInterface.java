@@ -74,7 +74,7 @@ public class UserInterface {
                     break;
                 case "5":
                     checkout();
-                    break;
+                    return;
                 default:
                     System.out.println("Not a valid option. Sorry try again.");
             }
@@ -100,8 +100,8 @@ public class UserInterface {
         displayOrder(order);
         System.out.println("Total: $" + order.getTotal());
         System.out.println("Would you like to confirm or cancel?");
+        System.out.println("0. Cancel");
         System.out.println("1. Confirm");
-        System.out.println("Any other answers is Cancel");
         String choice = scan.nextLine();
 
         if (choice.equals("1")) {
