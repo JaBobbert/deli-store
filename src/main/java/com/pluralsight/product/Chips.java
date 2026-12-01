@@ -24,6 +24,6 @@ public class Chips extends Product{
 
     @Override
     public String toString() {
-        return  name + " $" + getPrice();
+        return  name;
     }
 }

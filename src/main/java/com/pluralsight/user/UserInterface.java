@@ -10,7 +10,7 @@ import com.pluralsight.toppings.RegularTopping;
 import com.pluralsight.toppings.Sauce;
 
 import java.util.Scanner;
-
+//Fix the checkout, fix it double sending the chips and drink price, make it return to homepage after checkout
 public class UserInterface {
     private Scanner scan = new Scanner(System.in);
     Order order = new Order();
