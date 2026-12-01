@@ -10,14 +10,15 @@ public class Sandwich extends Product{
     private String breadType;
     private String size;
     private boolean isToasted;
+    private BigDecimal basePrice;
     private ArrayList<Topping> toppings;
-    private ArrayList<PremiumTopping> premiumToppings = new ArrayList<>();
 
     public Sandwich(String breadType, String size, boolean isToasted) {
         this.breadType = breadType;
         this.size = size;
         this.isToasted = isToasted;
         this.toppings = new ArrayList<>();
+        this.basePrice = basePrice;
     }
 
     public String getBreadType() {
@@ -49,14 +50,29 @@ public class Sandwich extends Product{
 
     }
 
+    @Override
     public BigDecimal getPrice(){
-        BigDecimal total = super.getPrice();
-
-        for (PremiumTopping premiumTopping : premiumToppings){
-            total = total.add(premiumTopping.getPrice());
+        if(size.equalsIgnoreCase("Small")){
+            basePrice = new BigDecimal("5.50");
+        }
+        else if (size.equalsIgnoreCase("Medium")){
+            basePrice = new BigDecimal("7.00");
+        }
+        else if (size.equalsIgnoreCase("Large")){
+            basePrice = new BigDecimal("8.50");
         }
 
+        BigDecimal total = basePrice;
+
+        for (Topping topping : toppings) {
+            total = total.add(topping.getPrice());
+        }
         return total;
+    }
+
+    @Override
+    public String getName() {
+        return "Sandwich";
     }
 
     @Override

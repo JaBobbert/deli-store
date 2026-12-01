@@ -32,4 +32,14 @@ public class Order extends Product {
     public boolean isEmpty(){
         return products.isEmpty();
     }
+
+    @Override
+    public String getName() {
+        return getName();
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return getPrice();
+    }
 }

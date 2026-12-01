@@ -14,6 +14,6 @@ public class Sauce extends Topping{
 
     @Override
     public String toString() {
-        return super.toString();
+        return getName();
     }
 }

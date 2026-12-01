@@ -12,6 +12,11 @@ public class Drink extends Product{
     }
 
     @Override
+    public String getName() {
+        return flavor;
+    }
+
+    @Override
     public BigDecimal getPrice() {
         if (size.equalsIgnoreCase("small")) {
             return BigDecimal.valueOf(2.00);

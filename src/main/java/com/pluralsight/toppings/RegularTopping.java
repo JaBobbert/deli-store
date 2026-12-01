@@ -15,6 +15,6 @@ public class RegularTopping extends Topping {
 
     @Override
     public String toString() {
-        return super.toString();
+        return getName();
     }
 }

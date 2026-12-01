@@ -6,6 +6,7 @@ import com.pluralsight.product.Chips;
 import com.pluralsight.product.Drink;
 import com.pluralsight.product.Product;
 import com.pluralsight.product.Sandwich;
+import com.pluralsight.toppings.RegularTopping;
 
 import java.util.Scanner;
 
@@ -209,7 +210,7 @@ public class UserInterface {
                     cheeseSelection(sandwich);
                     break;
                 case "3":
-                    //regularToppingSelection();
+                    regularToppingSelection(sandwich);
                     break;
                 case "4":
                     //sauceSelection();
@@ -218,8 +219,8 @@ public class UserInterface {
                     System.out.println("Invalid topping choice.");
                     break;
             }
+            order.addProduct(sandwich);
         }
-        order.addProduct(sandwich);
     }
 
    public void addDrink() {
@@ -366,7 +367,6 @@ public class UserInterface {
 
         while (!isDone) {
             System.out.println("Meat Selection: ");
-            System.out.println();
             System.out.println("0. Exit");
             System.out.println("1. Steak");
             System.out.println("2. Ham");
@@ -402,7 +402,7 @@ public class UserInterface {
                     break;
                 default:
                     System.out.println("Invalid meat choice.");
-                    break;
+                    continue;
             }
             System.out.println("You chosen " + meatsName);
             System.out.println("Would you like extra? (Will be an additional charge)");
@@ -433,7 +433,6 @@ public class UserInterface {
 
        while (!isDone) {
            System.out.println("Cheese Selection: ");
-           System.out.println();
            System.out.println("0. Exit");
            System.out.println("1. American");
            System.out.println("2. Provolone");
@@ -461,7 +460,7 @@ public class UserInterface {
                    break;
                default:
                    System.out.println("Invalid cheese choice.");
-                   break;
+                   continue;
            }
            System.out.println("You chosen " + cheeseName);
            System.out.println("Would you like extra? (Will be an additional charge)");
@@ -484,6 +483,68 @@ public class UserInterface {
            Cheese cheese = new Cheese(sandwich.getSize(), cheeseName, isExtra);
 
            sandwich.addTopping(cheese);
+       }
+   }
+
+   public void regularToppingSelection(Sandwich sandwich){
+       boolean isDone = false;
+
+       while (!isDone) {
+           System.out.println("Regular Toppings: ");
+           System.out.println("0. Exit");
+           System.out.println("1. Lettuce");
+           System.out.println("2. Peppers");
+           System.out.println("3. Onions");
+           System.out.println("4. Tomatoes");
+           System.out.println("5. Jalapenos");
+           System.out.println("6. Cucumbers");
+           System.out.println("7. Pickles");
+           System.out.println("8. Guacamole");
+           System.out.println("9. Mushrooms");
+
+           String toppingChoice = scan.nextLine();
+
+           String toppingsName = "";
+
+           switch (toppingChoice) {
+               case "0":
+                   return;
+               case "1":
+                   toppingsName = "Lettuce";
+                   break;
+               case "2":
+                   toppingsName = "Peppers";
+                   break;
+               case "3":
+                   toppingsName = "Onions";
+                   break;
+               case "4":
+                   toppingsName = "Tomatoes";
+                   break;
+               case "5":
+                   toppingsName = "Jalapenos";
+                   break;
+               case "6":
+                   toppingsName = "Cucumbers";
+                   break;
+               case "7":
+                   toppingsName = "Pickles";
+                   break;
+               case "8":
+                   toppingsName = "Guacamole";
+                   break;
+               case "9":
+                   toppingsName = "Mushrooms";
+                   break;
+               default:
+                   System.out.println("Invalid topping choice.");
+                   break;
+           }
+           System.out.println("You chosen " + toppingsName);
+
+           RegularTopping regularTopping = new RegularTopping(toppingsName);
+
+           sandwich.addTopping(regularTopping);
        }
    }
 
