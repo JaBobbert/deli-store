@@ -1,5 +1,6 @@
 package com.pluralsight.user;
 
+import com.pluralsight.premium.Meat;
 import com.pluralsight.product.Chips;
 import com.pluralsight.product.Drink;
 import com.pluralsight.product.Product;
@@ -170,20 +171,53 @@ public class UserInterface {
         boolean isToasted = false;
 
         if (toasted.equalsIgnoreCase("Y")){
+            System.out.println(breadType + "is toasted");
             isToasted = true;
         }
-        else{
-            System.out.println("I'll take that as don't toast it?");
-
+        else if (toasted.equalsIgnoreCase("N")){
+            System.out.println(breadType + "is not toasted");
+            isToasted = false;
+        }
+        else {
+            System.out.println("Invalid option.");
         }
         Sandwich sandwich = new Sandwich(breadType, size, isToasted);
 
         boolean complete = false;
         while (!complete){
             System.out.println("Toppings for the sandwich");
+            System.out.println("0. Exit");
+            System.out.println("1. Meat");
+            System.out.println("2. Cheese");
+            System.out.println("3. Regular Toppings");
+            System.out.println("4. Sauce");
+
+            String toppingChoice = scan.nextLine();
+
+            String topping = "";//Stores an empty if the topping isn't answered
+
+            switch (toppingChoice) {
+                case "0":
+                    complete = true;
+                    break;
+                case "1":
+                    meatSelection();
+                    break;
+                case "2":
+                    cheeseSelection();
+                    break;
+                case "3":
+                    regularToppingSelection();
+                    break;
+                case "4":
+                    sauceSelection();
+                    break;
+                default:
+                    System.out.println("Invalid topping choice.");
+                    break;
+            }
         }
         order.addProduct(sandwich);
-
     }
 
    public void addDrink() {
@@ -323,6 +357,134 @@ public class UserInterface {
            catch (NumberFormatException e) {
                System.out.println("Please enter a number only.");
            }
+   }
+
+   public void meatSelection(Sandwich sandwich){
+        boolean isDone = false;
+
+        while (!isDone) {
+            System.out.println("Meat Selection: ");
+            System.out.println();
+            System.out.println("0. Exit");
+            System.out.println("1. Steak");
+            System.out.println("2. Ham");
+            System.out.println("3. Salami");
+            System.out.println("4. Roast Beef");
+            System.out.println("5. Chicken");
+            System.out.println("6. Bacon");
+
+            String meatChoice = scan.nextLine();
+
+            String meatsName = "";
+
+            switch (meatChoice) {
+                case "0":
+                    isDone = true;
+                    break;
+                case "1":
+                    meatsName = "Steak";
+                    break;
+                case "2":
+                    meatsName = "Ham";
+                    break;
+                case "3":
+                    meatsName = "Salami";
+                    break;
+                case "4":
+                    meatsName = "Roast Beef";
+                    break;
+                case "5":
+                    meatsName = "Chicken";
+                    break;
+                case "6":
+                    meatsName = "Bacon";
+                    break;
+                default:
+                    System.out.println("Invalid meat choice.");
+                    break;
+            }
+            System.out.println("You chosen " + meatsName);
+            System.out.println("Would you like extra? (Will be an additional charge)");
+            System.out.println("Y/N");
+            String choice = scan.nextLine();
+            boolean isExtra = false;
+
+            if (choice.equalsIgnoreCase("Y")){
+                isExtra = true;
+                System.out.println("Extra " + meatsName + " has been added");
+            }
+            else if (choice.equalsIgnoreCase("N")) {
+                isExtra = false;
+                System.out.println("No additional meat was added");
+            }
+            else {
+                System.out.println("Invalid choice");
+            }
+
+            Meat meat = new Meat(sandwich.getSize(), meatsName, isExtra);
+
+            sandwich.addTopping(meat);
+        }
+   }
+
+   public void cheeseSelection(Sandwich sandwich){
+       boolean isDone = false;
+
+       while (!isDone) {
+           System.out.println("Cheese Selection: ");
+           System.out.println();
+           System.out.println("0. Exit");
+           System.out.println("1. American");
+           System.out.println("2. Provolone");
+           System.out.println("3. Cheddar");
+           System.out.println("4. Swiss");
+
+           String cheeseChoice = scan.nextLine();
+
+           String cheeseName = "";
+
+           switch (cheeseChoice) {
+               case "0":
+                   isDone = true;
+                   break;
+               case "1":
+                   cheeseName = "American";
+                   break;
+               case "2":
+                   cheeseName = "Provolone";
+                   break;
+               case "3":
+                   cheeseName = "Cheddar";
+                   break;
+               case "4":
+                   cheeseName = "Swiss";
+                   break;
+               default:
+                   System.out.println("Invalid cheese choice.");
+                   break;
+           }
+           System.out.println("You chosen " + cheeseName);
+           System.out.println("Would you like extra? (Will be an additional charge)");
+           System.out.println("Y/N");
+           String choice = scan.nextLine();
+           boolean isExtra = false;
+
+           if (choice.equalsIgnoreCase("Y")){
+               isExtra = true;
+               System.out.println("Extra " + cheeseName + " has been added");
+           }
+           else if (choice.equalsIgnoreCase("N")) {
+               isExtra = false;
+               System.out.println("No additional meat was added");
+           }
+           else {
+               System.out.println("Invalid choice");
+           }
+
+           Meat meat = new Meat(sandwich.getSize(), cheeseName, isExtra);
+
+           sandwich.addTopping(meat);
+       }
    }
 
 }
