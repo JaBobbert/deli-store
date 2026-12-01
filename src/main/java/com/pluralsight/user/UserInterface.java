@@ -7,6 +7,7 @@ import com.pluralsight.product.Drink;
 import com.pluralsight.product.Product;
 import com.pluralsight.product.Sandwich;
 import com.pluralsight.toppings.RegularTopping;
+import com.pluralsight.toppings.Sauce;
 
 import java.util.Scanner;
 
@@ -214,7 +215,7 @@ public class UserInterface {
                     regularToppingSelection(sandwich);
                     break;
                 case "4":
-                    //sauceSelection();
+                    sauceSelection(sandwich);
                     break;
                 default:
                     System.out.println("Invalid topping choice.");
@@ -546,6 +547,60 @@ public class UserInterface {
            RegularTopping regularTopping = new RegularTopping(toppingsName);
 
            sandwich.addTopping(regularTopping);
+       }
+   }
+
+   public void sauceSelection(Sandwich sandwich){
+       boolean isDone = false;
+
+       while (!isDone) {
+           System.out.println("Regular Toppings: ");
+           System.out.println("0. Exit");
+           System.out.println("1. Mayo");
+           System.out.println("2. Mustard");
+           System.out.println("3. Ketchup");
+           System.out.println("4. Italian");
+           System.out.println("5. Thousand Island");
+           System.out.println("6. Vinaigrette");
+           System.out.println("7. Ranch");
+
+           String sauceChoice = scan.nextLine();
+
+           String sauceName = "";
+
+           switch (sauceChoice) {
+               case "0":
+                   return;
+               case "1":
+                   sauceName = "Mayo";
+                   break;
+               case "2":
+                   sauceName = "Mustard";
+                   break;
+               case "3":
+                   sauceName = "Ketchup";
+                   break;
+               case "4":
+                   sauceName = "Italian";
+                   break;
+               case "5":
+                   sauceName = "Thousand Island";
+                   break;
+               case "6":
+                   sauceName = "Vinaigrette";
+                   break;
+               case "7":
+                   sauceName = "Ranch";
+                   break;
+               default:
+                   System.out.println("Invalid sauce choice.");
+                   break;
+           }
+           System.out.println("You chosen " + sauceName);
+
+           Sauce sauce = new Sauce(sauceName);
+
+           sandwich.addTopping(sauce);
        }
    }
 
