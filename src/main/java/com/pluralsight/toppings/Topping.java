@@ -22,4 +22,9 @@ public abstract class Topping implements Priceable {
 
     @Override
     public abstract BigDecimal getPrice();
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }
