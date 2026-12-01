@@ -1,5 +1,6 @@
 package com.pluralsight.user;
 
+import com.pluralsight.premium.Cheese;
 import com.pluralsight.premium.Meat;
 import com.pluralsight.product.Chips;
 import com.pluralsight.product.Drink;
@@ -201,16 +202,16 @@ public class UserInterface {
                     complete = true;
                     break;
                 case "1":
-                    meatSelection();
+                    meatSelection(sandwich);
                     break;
                 case "2":
-                    cheeseSelection();
+                    cheeseSelection(sandwich);
                     break;
                 case "3":
-                    regularToppingSelection();
+                    //regularToppingSelection();
                     break;
                 case "4":
-                    sauceSelection();
+                    //sauceSelection();
                     break;
                 default:
                     System.out.println("Invalid topping choice.");
@@ -475,15 +476,15 @@ public class UserInterface {
            }
            else if (choice.equalsIgnoreCase("N")) {
                isExtra = false;
-               System.out.println("No additional meat was added");
+               System.out.println("No additional cheese was added");
            }
            else {
                System.out.println("Invalid choice");
            }
 
-           Meat meat = new Meat(sandwich.getSize(), cheeseName, isExtra);
+           Cheese cheese = new Cheese(sandwich.getSize(), cheeseName, isExtra);
 
-           sandwich.addTopping(meat);
+           sandwich.addTopping(cheese);
        }
    }
 
