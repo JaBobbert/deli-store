@@ -14,6 +14,7 @@ import java.util.Scanner;
 public class UserInterface {
     private Scanner scan = new Scanner(System.in);
     Order order = new Order();
+    ReceiptWriter receiptWriter = new ReceiptWriter();
 
     public void displayHomeScreen(){
         boolean done = false;
@@ -106,7 +107,7 @@ public class UserInterface {
 
         if (choice.equals("1")) {
             System.out.println("Creating the receipt");
-            //receiptCreator();
+            receiptWriter.receiptCreator(order);
             order = new Order();
         }
         else if(choice.equals("0")){
