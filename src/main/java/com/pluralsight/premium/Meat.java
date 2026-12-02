@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 
 public class Meat extends PremiumTopping{
 
-    public Meat(String size, String name, boolean xtra) {
-        super(size, name, xtra);
+    public Meat(String size, String name, boolean extra) {
+        super(size, name, extra);
     }
 
     @Override

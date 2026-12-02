@@ -20,7 +20,7 @@ public class UserInterface {
         boolean done = false;
 
         while(!done){
-            System.out.println("Welcome to BOB's(Bread or Bread) my special deli store. ");
+            System.out.println("Welcome to BOB's(Bread On Bread) my special deli store. ");
             System.out.println("0. Exit");
             System.out.println("1. New Order");
             System.out.print("Your choice: ");
@@ -125,10 +125,11 @@ public class UserInterface {
         System.out.println("2. Wheat");
         System.out.println("3. Rye");
         System.out.println("4. wrap");
-        System.out.print("Choose a drink: ");
+        System.out.println("5. Specialty Sandwiches");
+        System.out.print("Choice:");
         String choice = scan.nextLine();
 
-        String breadType = "";//Stores to empty for the drink to be replacing it.
+        String breadType = "";//Stores to empty for the bread to be replacing it.
         switch (choice) {
             case "1":
                 breadType = "White";
@@ -142,6 +143,9 @@ public class UserInterface {
             case "4":
                 breadType = "Wrap";
                 break;
+            case "5":
+                specialtySandwich(order);
+                return;
             default:
                 System.out.println("Invalid Bread type choice.");
                 return;
@@ -604,5 +608,37 @@ public class UserInterface {
            sandwich.addTopping(sauce);
        }
    }
+
+   //Special Orders
+
+    public void specialtySandwich(Order order){
+        System.out.println("Special Sandwiches (Only medium and only toasted)");
+        System.out.println("0. Exit");
+        System.out.println("1. BLT");
+        System.out.println("2. Philly Cheese Steak");
+        System.out.print("Your pick: ");
+
+        String yourPick = scan.nextLine();
+
+        switch (yourPick){
+            case "0":
+                System.out.println("No special sandwich returning back to the sandwich screen.");
+                break;
+            case "1":
+                System.out.println("Picking BLT");
+                order.BLT();
+                break;
+            case "2":
+                System.out.println("Picking Philly Cheese");
+                order.PhillyCheeseSteak();
+                break;
+            default:
+                System.out.println("Invalid choice.");
+                break;
+
+        }
+    }
+
+
 
 }
