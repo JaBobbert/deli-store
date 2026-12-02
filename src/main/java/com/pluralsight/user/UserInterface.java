@@ -622,7 +622,7 @@ public class UserInterface {
 
         switch (yourPick){
             case "0":
-                System.out.println("No special sandwich returning back to the sandwich screen.");
+                System.out.println("No special sandwich returning back to the order screen.");
                 break;
             case "1":
                 System.out.println("Picking BLT");
@@ -638,7 +638,5 @@ public class UserInterface {
 
         }
     }
-
-
 
 }

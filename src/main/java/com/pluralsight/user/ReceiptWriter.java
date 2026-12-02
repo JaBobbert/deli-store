@@ -16,7 +16,7 @@ public class ReceiptWriter {
     private static final String DATETIME_PATTERN = DATE_PATTERN + "_" + TIME_PATTERN;
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern(DATETIME_PATTERN);
 
-    private static final String FILE_NAME = "BOB'S Deli " + LocalDateTime.now().format(FORMATTER) + ".csv";
+    private static final String FILE_NAME = "BOB'S Deli " + LocalDateTime.now().format(FORMATTER) + ".txt";
 
     public void receiptCreator(Order order){
         try {
