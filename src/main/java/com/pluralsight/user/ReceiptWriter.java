@@ -12,7 +12,7 @@ import java.time.format.DateTimeFormatter;
 public class ReceiptWriter {
 
     private static final String DATE_PATTERN = "yyyy-MM-dd";
-    private static final String TIME_PATTERN = "HH:mm:ss";
+    private static final String TIME_PATTERN = "HH-mm-ss";
     private static final String DATETIME_PATTERN = DATE_PATTERN + "_" + TIME_PATTERN;
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern(DATETIME_PATTERN);
 
