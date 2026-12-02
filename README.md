@@ -7,12 +7,15 @@
      need one, delete the whole section, heading included. Every other section stays. -->
 
 <!-- One sentence under the title: what the app is, for whom.
-     Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
+     Example: A console app that keeps a store's inventory in a txt file and lets a clerk search it. -->
+A deli store simulator that creates a csv of the receipt of what was ordered
 
 ## Description of the Project
 
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
+This helps store and decribe what was bought by showing the user the final total.
+Creates a txt similar to a receipt of what was chosen. Creates a date and time sheet of when the items was pick.
 
 ## Class Diagram
 
@@ -31,9 +34,6 @@
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--
--
--
 
 ## User Stories
 
@@ -41,8 +41,10 @@
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
+- As a user, I want to be able to checkout in order to complete my order.
+- As a user, I want to be able to view my current order in order to verify the items I selected.
+
+
 
 ## Setup
 
@@ -56,7 +58,7 @@
 1. Clone this repository, or download it as a zip and unzip it.
 2. In IntelliJ: File > Open, pick the project folder (the one that holds `pom.xml`), press Open.
 3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
-4. Open `src/main/java/com/pluralsight/YourMainClassName.java`. <!-- replace YourMainClassName with the class that has main -->
+4. Open `[Main.java](src/main/java/com/pluralsight/Main.java)`. <!-- replace YourMainClassName with the class that has main -->
 5. Right-click inside the file and choose Run 'YourMainClassName.main()'.
 
 ### Data and configuration
@@ -91,42 +93,47 @@
      Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
      screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
 
-![Main menu](images/menu.png)
+![Main Screen.png](images/Main%20Screen.png)
 
-![One feature in action](images/feature.png)
+![Running Screen.png](images/Running%20Screen.png)
 
 ## A piece of code I am proud of
 
 <!-- Paste one short block of your own code (5 to 15 lines) between the three backticks, then write two
      or three sentences: what it does and why you chose to write it that way. This is what you show on
      demo day and what you talk about in an interview. -->
-
+![Code I am proud of.png](images/Code%20I%20am%20proud%20of.png)
 ```java
-
+This is like pieces of what most of my
+methods look like to do or get
+specific things while going through the         
+my creation of the deli store
 ```
 
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
--
--
+- Being able to change the size or if toasted for the bread
+
+- Being able to add and or remove stock of items 
+- Add more speciality sandwiches
 
 ## Resources
 
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--
+
 
 ## Author
 
 <!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
 
-- **Your Name**
+- **Jacob Davis**
 
 ## Thanks
 
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
-- Thank you to ... for ...
+- Thank you to peers and others
