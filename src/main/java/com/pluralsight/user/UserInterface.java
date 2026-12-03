@@ -159,7 +159,7 @@ public class UserInterface {
                     return;
                 default:
                     System.out.println("Invalid Bread type choice.");
-                    return;
+                    break;
             }
         }
 
@@ -191,16 +191,15 @@ public class UserInterface {
                     break;
                 default:
                     System.out.println("Invalid size.");
-                    return;
+                    break;
             }
         }
-
-        String toasted = scan.nextLine();
         boolean isComplete = false;
         boolean isToasted = false;
 
         while(!isComplete) {
             System.out.println("Would you like it toasted?(Y/N)");
+            String toasted = scan.nextLine();
 
             if (toasted.equalsIgnoreCase("Y")) {
                 System.out.println("Your bread is toasted");
