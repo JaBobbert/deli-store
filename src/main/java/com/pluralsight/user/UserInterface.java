@@ -108,6 +108,7 @@ public class UserInterface {
         if (choice.equals("1")) {
             System.out.println("Creating the receipt");
             displayOrder(order);
+            System.out.println("Your total is: $" + order.getTotal());
             receiptWriter.receiptCreator(order);
             order = new Order();
         }

@@ -21,10 +21,10 @@ public class ReceiptWriter {
     private Scanner scan = new Scanner(System.in);
 
     public void receiptCreator(Order order){
-        System.out.print("Enter your name.");
+        System.out.print("Enter your name for the order. ");
         String name = scan.nextLine();
         try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME + "_" +".txt"));
+            BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME + "_" + name +".txt"));
 
             writer.write(LocalDateTime.now().format(FORMATTER));
             writer.newLine();
@@ -32,12 +32,11 @@ public class ReceiptWriter {
             writer.newLine();
 
             for (Product product : order.getProducts()) {
-                writer.write(product.toString());
-                writer.newLine();
-
+                writer.write(product.toString() + "\t");
                 writer.write("$" + product.getPrice());
                 writer.newLine();
             }
+
             writer.close();
         }
         catch (IOException e) {
