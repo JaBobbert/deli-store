@@ -663,7 +663,7 @@ public class UserInterface {
    }
 
    //Special Orders
-
+//Make the specialty Sandwiches able to be edit just in case they want to change things
     public void specialtySandwich(Order order){
         System.out.println("Special Sandwiches (Only medium and only toasted)");
         System.out.println("0. Exit");
