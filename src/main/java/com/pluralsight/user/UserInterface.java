@@ -121,38 +121,46 @@ public class UserInterface {
     }
 
     public void addSandwich(){
-        System.out.println("What Bread type would you like?");
-        System.out.println("0. Exit");
-        System.out.println("1. White");
-        System.out.println("2. Wheat");
-        System.out.println("3. Rye");
-        System.out.println("4. wrap");
-        System.out.println("5. Specialty Sandwiches");
-        System.out.print("Choice:");
-        String choice = scan.nextLine();
-
         String breadType = "";//Stores to empty for the bread to be replacing it.
-        switch (choice) {
-            case "0":
-                return;
-            case "1":
-                breadType = "White";
-                break;
-            case "2":
-                breadType = "Wheat";
-                break;
-            case "3":
-                breadType = "Rye";
-                break;
-            case "4":
-                breadType = "Wrap";
-                break;
-            case "5":
-                specialtySandwich(order);
-                return;
-            default:
-                System.out.println("Invalid Bread type choice.");
-                return;
+        boolean isDone = false;
+        while(!isDone) {
+            System.out.println("What Bread type would you like?");
+            System.out.println("0. Exit");
+            System.out.println("1. White");
+            System.out.println("2. Wheat");
+            System.out.println("3. Rye");
+            System.out.println("4. wrap");
+            System.out.println("5. Specialty Sandwiches");
+            System.out.print("Choice:");
+            String choice = scan.nextLine();
+
+
+            switch (choice) {
+                case "0":
+                    return;
+                case "1":
+                    breadType = "White";
+                    isDone = true;
+                    break;
+                case "2":
+                    breadType = "Wheat";
+                    isDone = true;
+                    break;
+                case "3":
+                    breadType = "Rye";
+                    isDone = true;
+                    break;
+                case "4":
+                    breadType = "Wrap";
+                    isDone = true;
+                    break;
+                case "5":
+                    specialtySandwich(order);
+                    return;
+                default:
+                    System.out.println("Invalid Bread type choice.");
+                    return;
+            }
         }
 
         String size = "";//Stores an empty if the size isn't answered
@@ -218,8 +226,6 @@ public class UserInterface {
             System.out.println("4. Sauce");
 
             String toppingChoice = scan.nextLine();
-
-            String topping = "";//Stores an empty if the topping isn't answered
 
             switch (toppingChoice) {
                 case "0":
