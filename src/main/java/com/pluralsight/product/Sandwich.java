@@ -50,6 +50,11 @@ public class Sandwich extends Product{
 
     }
 
+    public void removeTopping(Topping topping){
+        toppings.remove(topping);
+
+    }
+
     @Override
     public BigDecimal getPrice(){
         if(size.equalsIgnoreCase("Small")){

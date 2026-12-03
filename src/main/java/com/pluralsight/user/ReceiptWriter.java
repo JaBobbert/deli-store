@@ -8,6 +8,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
 
 public class ReceiptWriter {
 
@@ -16,11 +17,14 @@ public class ReceiptWriter {
     private static final String DATETIME_PATTERN = DATE_PATTERN + "_" + TIME_PATTERN;
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern(DATETIME_PATTERN);
 
-    private static final String FILE_NAME = "BOB'S Deli " + LocalDateTime.now().format(FORMATTER) + ".txt";
+    private static final String FILE_NAME = "BOB'S Deli " + LocalDateTime.now().format(FORMATTER);
+    private Scanner scan = new Scanner(System.in);
 
     public void receiptCreator(Order order){
+        System.out.print("Enter your name.");
+        String name = scan.nextLine();
         try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME));
+            BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME + "_" +".txt"));
 
             writer.write(LocalDateTime.now().format(FORMATTER));
             writer.newLine();

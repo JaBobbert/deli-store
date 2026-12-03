@@ -340,7 +340,7 @@ public class UserInterface {
    public void addChips(){
            String flavor = "";
            boolean isDone = false;
-           while(isDone) {
+           while(!isDone) {
                System.out.println("Available Chips:");
                System.out.println("0. Exit");
                System.out.println("1. SunChips");
@@ -382,7 +382,7 @@ public class UserInterface {
                        break;
                    default:
                        System.out.println("Invalid chip choice.");
-                       return;
+                       break;
                }
            }
 
