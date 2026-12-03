@@ -12,19 +12,19 @@ import java.util.Scanner;
 
 public class ReceiptWriter {
 
-    private static final String DATE_PATTERN = "yyyy-MM-dd";
-    private static final String TIME_PATTERN = "HH-mm-ss";
+    private static final String DATE_PATTERN = "yyyyMMdd";
+    private static final String TIME_PATTERN = "HHmmss";
     private static final String DATETIME_PATTERN = DATE_PATTERN + "_" + TIME_PATTERN;
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern(DATETIME_PATTERN);
 
-    private static final String FILE_NAME = "BOB'S Deli " + LocalDateTime.now().format(FORMATTER);
+    private static final String FILE_NAME = "BOB'S Deli_" + LocalDateTime.now().format(FORMATTER);
     private Scanner scan = new Scanner(System.in);
 
     public void receiptCreator(Order order){
         System.out.print("Enter your name for the order. ");
         String name = scan.nextLine();
         try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME + "_" + name +".txt"));
+            BufferedWriter writer = new BufferedWriter(new FileWriter("receipts/" + FILE_NAME + "_" + name +".txt"));
 
             writer.write(LocalDateTime.now().format(FORMATTER));
             writer.newLine();
