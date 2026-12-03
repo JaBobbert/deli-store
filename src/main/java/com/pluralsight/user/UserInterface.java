@@ -231,70 +231,75 @@ public class UserInterface {
     }
 
    public void addDrink() {
-       System.out.println("Avaiable Drinks:");
-       System.out.println("1. Pepsi");
-       System.out.println("2. Root Beer");
-       System.out.println("3. Coke");
-       System.out.println("4. Sprite");
-       System.out.println("5. Fanta");
-       System.out.println("6. Mtn Dew");
+       boolean isDone = false;
+       while (!isDone) {
+           System.out.println("Available Drinks:");
+           System.out.println("0. Exit");
+           System.out.println("1. Pepsi");
+           System.out.println("2. Root Beer");
+           System.out.println("3. Coke");
+           System.out.println("4. Sprite");
+           System.out.println("5. Fanta");
+           System.out.println("6. Mtn Dew");
 
-       System.out.print("Choose a drink: ");
-       String choice = scan.nextLine();
+           System.out.print("Choose a drink: ");
+           String choice = scan.nextLine();
 
-       String flavor = "";//Stores to empty for the drink to be replacing it.
-       switch (choice) {
-           case "1":
-               flavor = "Pepsi";
-               break;
-           case "2":
-               flavor = "Root Beer";
-               break;
-           case "3":
-               flavor = "Coke";
-               break;
-           case "4":
-               flavor = "Sprite";
-               break;
-           case "5":
-               flavor = "Fanta";
-               break;
-           case "6":
-               flavor = "Mtn Dew";
-               break;
-           default:
-               System.out.println("Invalid drink choice.");
-               return;
+           String flavor = "";//Stores to empty for the drink to be replacing it.
+           switch (choice) {
+               case "0":
+                   isDone = true;
+                   break;
+               case "1":
+                   flavor = "Pepsi";
+                   break;
+               case "2":
+                   flavor = "Root Beer";
+                   break;
+               case "3":
+                   flavor = "Coke";
+                   break;
+               case "4":
+                   flavor = "Sprite";
+                   break;
+               case "5":
+                   flavor = "Fanta";
+                   break;
+               case "6":
+                   flavor = "Mtn Dew";
+                   break;
+               default:
+                   System.out.println("Invalid drink choice.");
+           }
+
+           System.out.println("Choose a size:");
+           System.out.println("1. Small");
+           System.out.println("2. Medium");
+           System.out.println("3. Large");
+
+           System.out.print("Your choice: ");
+           String sizeChoice = scan.nextLine();
+
+           String size = "";//Stores an empty if the size isn't answered
+
+           switch (sizeChoice) {
+               case "1":
+                   size = "Small";
+                   break;
+               case "2":
+                   size = "Medium";
+                   break;
+               case "3":
+                   size = "Large";
+                   break;
+               default:
+                   System.out.println("Invalid size.");
+           }
+           Drink drink = new Drink(flavor, size);
+           order.addProduct(drink);
+
+           System.out.println("A " + size + " " + flavor + " added to your order.");
        }
-
-       System.out.println("Choose a size:");
-       System.out.println("1. Small");
-       System.out.println("2. Medium");
-       System.out.println("3. Large");
-
-       System.out.print("Your choice: ");
-       String sizeChoice = scan.nextLine();
-
-       String size = "";//Stores an empty if the size isn't answered
-
-       switch (sizeChoice) {
-           case "1":
-               size = "Small";
-               break;
-           case "2":
-               size = "Medium";
-               break;
-           case "3":
-               size = "Large";
-               break;
-           default:
-               System.out.println("Invalid size.");
-               return;
-       }
-       Drink drink = new Drink(flavor, size);
-       order.addProduct(drink);
-
-       System.out.println("A "+ size + " " + flavor + " added to your order.");
    }
 
    public void addChips(){
@@ -342,13 +347,13 @@ public class UserInterface {
    }
 
    public void removeItem(Order order){
-       System.out.println("what item would you like to remove?");
+       System.out.println("What item would you like to remove?");
+       System.out.println("Or press enter to leave");
        int number = 1;
        for (Product product : order.getProducts()) {
            System.out.println(number + ". " +  product.getName());
            number++;
        }
-
            System.out.println("Your choice: ");
            String choice = scan.nextLine();
            try {
@@ -365,7 +370,7 @@ public class UserInterface {
                }
            }
            catch (NumberFormatException e) {
-               System.out.println("Please enter a number only.");
+               System.out.println("Returning back to ordering screen");
            }
    }
 
@@ -374,7 +379,7 @@ public class UserInterface {
 
         while (!isDone) {
             System.out.println("Meat Selection: ");
-            System.out.println("0. Exit");
+            System.out.println("0. Done");
             System.out.println("1. Steak");
             System.out.println("2. Ham");
             System.out.println("3. Salami");
@@ -440,7 +445,7 @@ public class UserInterface {
 
        while (!isDone) {
            System.out.println("Cheese Selection: ");
-           System.out.println("0. Exit");
+           System.out.println("0. Done");
            System.out.println("1. American");
            System.out.println("2. Provolone");
            System.out.println("3. Cheddar");
@@ -498,7 +503,7 @@ public class UserInterface {
 
        while (!isDone) {
            System.out.println("Regular Toppings: ");
-           System.out.println("0. Exit");
+           System.out.println("0. Done");
            System.out.println("1. Lettuce");
            System.out.println("2. Peppers");
            System.out.println("3. Onions");
@@ -560,7 +565,7 @@ public class UserInterface {
 
        while (!isDone) {
            System.out.println("Regular Toppings: ");
-           System.out.println("0. Exit");
+           System.out.println("0. Done");
            System.out.println("1. Mayo");
            System.out.println("2. Mustard");
            System.out.println("3. Ketchup");
