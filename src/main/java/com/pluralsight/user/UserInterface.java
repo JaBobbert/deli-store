@@ -231,6 +231,8 @@ public class UserInterface {
     }
 
    public void addDrink() {
+       String flavor = "";//Stores to empty for the drink to be replacing it.
+
        boolean isDone = false;
        while (!isDone) {
            System.out.println("Available Drinks:");
@@ -245,33 +247,44 @@ public class UserInterface {
            System.out.print("Choose a drink: ");
            String choice = scan.nextLine();
 
-           String flavor = "";//Stores to empty for the drink to be replacing it.
            switch (choice) {
                case "0":
-                   isDone = true;
-                   break;
+                   return;
                case "1":
                    flavor = "Pepsi";
+                   isDone = true;
                    break;
                case "2":
                    flavor = "Root Beer";
+                   isDone = true;
                    break;
                case "3":
                    flavor = "Coke";
+                   isDone = true;
                    break;
                case "4":
                    flavor = "Sprite";
+                   isDone = true;
                    break;
                case "5":
                    flavor = "Fanta";
+                   isDone = true;
                    break;
                case "6":
                    flavor = "Mtn Dew";
+                   isDone = true;
                    break;
                default:
                    System.out.println("Invalid drink choice.");
+                   break;
            }
+       }
 
+           String size = "";//Stores an empty if the size isn't answered
+
+       boolean isdone = false;
+
+       while(!isdone) {
            System.out.println("Choose a size:");
            System.out.println("1. Small");
            System.out.println("2. Medium");
@@ -280,63 +293,77 @@ public class UserInterface {
            System.out.print("Your choice: ");
            String sizeChoice = scan.nextLine();
 
-           String size = "";//Stores an empty if the size isn't answered
-
            switch (sizeChoice) {
                case "1":
                    size = "Small";
+                   isdone = true;
                    break;
                case "2":
                    size = "Medium";
+                   isdone = true;
                    break;
                case "3":
                    size = "Large";
+                   isdone = true;
                    break;
                default:
                    System.out.println("Invalid size.");
+                   break;
            }
+       }
            Drink drink = new Drink(flavor, size);
            order.addProduct(drink);
 
            System.out.println("A " + size + " " + flavor + " added to your order.");
-       }
    }
 
    public void addChips(){
-           System.out.println("Avaiable Chips:");
-           System.out.println("1. SunChips");
-           System.out.println("2. Doritos");
-           System.out.println("3. Lay's");
-           System.out.println("4. Pringles");
-           System.out.println("5. Takis");
-           System.out.println("6. Frito's");
-
-           System.out.print("Choose some chips ");
-           String name = scan.nextLine();
-
            String flavor = "";
-           switch (name) {
-               case "1":
-                   flavor = "SunChips";
-                   break;
-               case "2":
-                   flavor = "Doritos";
-                   break;
-               case "3":
-                   flavor = "Lay's";
-                   break;
-               case "4":
-                   flavor = "Pringles";
-                   break;
-               case "5":
-                   flavor = "Takis";
-                   break;
-               case "6":
-                   flavor = "Frito's";
-                   break;
-               default:
-                   System.out.println("Invalid chip choice.");
-                   return;
+           boolean isDone = false;
+           while(isDone) {
+               System.out.println("Available Chips:");
+               System.out.println("0. Exit");
+               System.out.println("1. SunChips");
+               System.out.println("2. Doritos");
+               System.out.println("3. Lay's");
+               System.out.println("4. Pringles");
+               System.out.println("5. Takis");
+               System.out.println("6. Frito's");
+
+               System.out.print("Choose some chips ");
+               String name = scan.nextLine();
+
+               switch (name) {
+                   case "0":
+                       return;
+                   case "1":
+                       flavor = "SunChips";
+                       isDone = true;
+                       break;
+                   case "2":
+                       flavor = "Doritos";
+                       isDone = true;
+                       break;
+                   case "3":
+                       flavor = "Lay's";
+                       isDone = true;
+                       break;
+                   case "4":
+                       flavor = "Pringles";
+                       isDone = true;
+                       break;
+                   case "5":
+                       flavor = "Takis";
+                       isDone = true;
+                       break;
+                   case "6":
+                       flavor = "Frito's";
+                       isDone = true;
+                       break;
+                   default:
+                       System.out.println("Invalid chip choice.");
+                       return;
+               }
            }
 
            Chips chips = new Chips(flavor);
