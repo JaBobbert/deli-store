@@ -32,6 +32,11 @@ public abstract class PremiumTopping extends Topping {
 
     @Override
     public String toString() {
-        return getName() + " $" + getPrice();
+        if (isExtra()){
+            return "Extra " + getName() + " $" + getPrice();
+        }
+        else {
+            return getName() + " $" + getPrice();
+        }
     }
 }
