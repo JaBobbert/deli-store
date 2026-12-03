@@ -107,6 +107,7 @@ public class UserInterface {
 
         if (choice.equals("1")) {
             System.out.println("Creating the receipt");
+            displayOrder(order);
             receiptWriter.receiptCreator(order);
             order = new Order();
         }
@@ -121,6 +122,7 @@ public class UserInterface {
 
     public void addSandwich(){
         System.out.println("What Bread type would you like?");
+        System.out.println("0. Exit");
         System.out.println("1. White");
         System.out.println("2. Wheat");
         System.out.println("3. Rye");
@@ -131,6 +133,8 @@ public class UserInterface {
 
         String breadType = "";//Stores to empty for the bread to be replacing it.
         switch (choice) {
+            case "0":
+                return;
             case "1":
                 breadType = "White";
                 break;
@@ -151,45 +155,56 @@ public class UserInterface {
                 return;
         }
 
-        System.out.println("Choose a size:");
-        System.out.println("1. Small");
-        System.out.println("2. Medium");
-        System.out.println("3. Large");
-
-        System.out.print("Your choice: ");
-        String sizeChoice = scan.nextLine();
-
         String size = "";//Stores an empty if the size isn't answered
 
-        switch (sizeChoice) {
-            case "1":
-                size = "Small";
-                break;
-            case "2":
-                size = "Medium";
-                break;
-            case "3":
-                size = "Large";
-                break;
-            default:
-                System.out.println("Invalid size.");
-                return;
+        boolean isFinished = false;
+        while(!isFinished) {
+            System.out.println("Choose a size:");
+            System.out.println("1. Small");
+            System.out.println("2. Medium");
+            System.out.println("3. Large");
+
+            System.out.print("Your choice: ");
+            String sizeChoice = scan.nextLine();
+
+
+            switch (sizeChoice) {
+                case "1":
+                    size = "Small";
+                    isFinished = true;
+                    break;
+                case "2":
+                    size = "Medium";
+                    isFinished = true;
+                    break;
+                case "3":
+                    size = "Large";
+                    isFinished = true;
+                    break;
+                default:
+                    System.out.println("Invalid size.");
+                    return;
+            }
         }
 
-        System.out.println("Would you like it toasted?(Y/N)");
         String toasted = scan.nextLine();
+        boolean isComplete = false;
         boolean isToasted = false;
 
-        if (toasted.equalsIgnoreCase("Y")){
-            System.out.println("Your bread is toasted");
-            isToasted = true;
-        }
-        else if (toasted.equalsIgnoreCase("N")){
-            System.out.println("Your bread is not toasted");
-            isToasted = false;
-        }
-        else {
-            System.out.println("Invalid option.");
+        while(!isComplete) {
+            System.out.println("Would you like it toasted?(Y/N)");
+
+            if (toasted.equalsIgnoreCase("Y")) {
+                System.out.println("Your bread is toasted");
+                isToasted = true;
+                isComplete = true;
+            } else if (toasted.equalsIgnoreCase("N")) {
+                System.out.println("Your bread is not toasted");
+                isToasted = false;
+                isComplete = true;
+            } else {
+                System.out.println("Invalid option.");
+            }
         }
         Sandwich sandwich = new Sandwich(breadType, size, isToasted);
 
