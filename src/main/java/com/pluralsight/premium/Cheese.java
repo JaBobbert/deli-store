@@ -39,6 +39,9 @@ public class Cheese extends PremiumTopping{
 
     @Override
     public String toString() {
+        if (isExtra()) {
+            return "Extra " + getName();
+        }
         return getName();
     }
 }

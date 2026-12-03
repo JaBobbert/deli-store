@@ -41,6 +41,9 @@ public class Meat extends PremiumTopping{
 
     @Override
     public String toString() {
+        if (isExtra()) {
+            return "Extra " + getName();
+        }
         return getName();
     }
 }

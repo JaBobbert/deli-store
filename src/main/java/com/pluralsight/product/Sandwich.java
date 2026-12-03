@@ -84,7 +84,7 @@ public class Sandwich extends Product{
         }
 
         for (Topping topping : toppings) {
-            description += ", " + topping.getName();
+            description += ", " + topping.toString();
         }
         return description;
     }
