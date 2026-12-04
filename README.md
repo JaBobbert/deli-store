@@ -114,8 +114,6 @@ my creation of the deli store
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
-- Being able to change the size or if toasted for the bread
-
 - Being able to add and or remove stock of items 
 - Add more speciality sandwiches
 
