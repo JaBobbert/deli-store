@@ -8,6 +8,7 @@ import com.pluralsight.product.Product;
 import com.pluralsight.product.Sandwich;
 import com.pluralsight.toppings.RegularTopping;
 import com.pluralsight.toppings.Sauce;
+import com.pluralsight.toppings.Topping;
 
 import java.util.Scanner;
 //Fix the checkout, fix it double sending the chips and drink price, make it return to homepage after checkout
@@ -753,6 +754,72 @@ public class UserInterface {
                     }
                     break;
 
+                case "4":
+                    System.out.println("What topping would you like to add?");
+                    System.out.println("1. Meat");
+                    System.out.println("2. Cheese");
+                    System.out.println("3. Regular Toppings");
+                    System.out.println("4. Sauce");
+
+                    String toppingChoice = scan.nextLine();
+
+                    switch (toppingChoice) {
+                        case "1":
+                            meatSelection(sandwich);
+                            break;
+                        case "2":
+                            cheeseSelection(sandwich);
+                            break;
+                        case "3":
+                            regularToppingSelection(sandwich);
+                            break;
+                        case "4":
+                            sauceSelection(sandwich);
+                            break;
+                        default:
+                            System.out.println("Invalid choice.");
+                            break;
+                    }
+                    break;
+
+                case "5":
+                    System.out.println("What topping would you like to remove?");
+
+                    int number = 1;
+
+                    for (Topping topping : sandwich.getToppings()) {
+                        System.out.println(number + ". " + topping.getName());
+                        number++;
+                    }
+
+                    System.out.println("0. Go back");
+                    System.out.print("Your choice: ");
+
+                    String pick = scan.nextLine();
+
+                    try {
+                        int itemNumber = Integer.parseInt(pick);
+
+                        if (itemNumber == 0) {
+                            break;
+                        }
+
+                        if (itemNumber >= 1 &&
+                                itemNumber <= sandwich.getToppings().size()) {
+
+                            Topping topping = sandwich.getToppings().get(itemNumber - 1);
+
+                            sandwich.getToppings().remove(topping);
+
+                            System.out.println(topping.getName() + " has been removed.");
+                        } else {
+                            System.out.println("Invalid topping number.");
+                        }
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid choice.");
+                    }
+                    break;
                 default:
                     System.out.println("Invalid choice.");
                     break;

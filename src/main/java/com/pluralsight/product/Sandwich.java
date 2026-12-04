@@ -54,6 +54,7 @@ public class Sandwich extends Product{
         toppings.remove(topping);
 
     }
+    
 
     @Override
     public BigDecimal getPrice(){
@@ -92,5 +93,9 @@ public class Sandwich extends Product{
             description += ", " + topping.toString();
         }
         return description;
+    }
+
+    public ArrayList<Topping> getToppings() {
+        return toppings;
     }
 }
