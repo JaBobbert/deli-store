@@ -40,15 +40,15 @@ public class Order extends Product {
 
     @Override
     public String getName() {
-        return getName();
+        return "Order";
     }
 
     @Override
     public BigDecimal getPrice() {
-        return getPrice();
+        return getTotal();
     }
 
-    public void BLT(){
+    public Sandwich BLT(){
         Sandwich sandwich = new Sandwich("Medium", "White", true);
         Meat meat = new Meat("Medium", "Bacon", false);
         Cheese cheese = new Cheese("Medium", "Cheddar", false);
@@ -63,9 +63,10 @@ public class Order extends Product {
         sandwich.addTopping(sauce);
 
         products.add(sandwich);
+        return sandwich;
     }
 
-    public void PhillyCheeseSteak(){
+    public Sandwich PhillyCheeseSteak(){
         Sandwich sandwich = new Sandwich("Medium", "White", true);
         Meat meat = new Meat("Medium", "Steak", false);
         Cheese cheese = new Cheese("Medium", "American", false);
@@ -78,5 +79,6 @@ public class Order extends Product {
         sandwich.addTopping(sauce);
 
         products.add(sandwich);
+        return sandwich;
     }
 }

@@ -132,7 +132,7 @@ public class UserInterface {
             System.out.println("3. Rye");
             System.out.println("4. wrap");
             System.out.println("5. Specialty Sandwiches");
-            System.out.print("Choice:");
+            System.out.print("Choice: ");
             String choice = scan.nextLine();
 
 
@@ -159,7 +159,7 @@ public class UserInterface {
                     specialtySandwich(order);
                     return;
                 default:
-                    System.out.println("Invalid Bread type choice.");
+                    System.out.println("Invalid choice.");
                     break;
             }
         }
@@ -199,7 +199,7 @@ public class UserInterface {
         boolean isToasted = false;
 
         while(!isComplete) {
-            System.out.println("Would you like it toasted?(Y/N)");
+            System.out.print("Would you like it toasted?(Y/N) ");
             String toasted = scan.nextLine();
 
             if (toasted.equalsIgnoreCase("Y")) {
@@ -225,6 +225,7 @@ public class UserInterface {
             System.out.println("3. Regular Toppings");
             System.out.println("4. Sauce");
 
+            System.out.print("Your choice: ");
             String toppingChoice = scan.nextLine();
 
             switch (toppingChoice) {
@@ -435,6 +436,7 @@ public class UserInterface {
             System.out.println("5. Chicken");
             System.out.println("6. Bacon");
 
+            System.out.print("Your choice: ");
             String meatChoice = scan.nextLine();
 
             String meatsName = "";
@@ -499,6 +501,7 @@ public class UserInterface {
            System.out.println("3. Cheddar");
            System.out.println("4. Swiss");
 
+           System.out.print("Your choice: ");
            String cheeseChoice = scan.nextLine();
 
            String cheeseName = "";
@@ -562,6 +565,7 @@ public class UserInterface {
            System.out.println("8. Guacamole");
            System.out.println("9. Mushrooms");
 
+           System.out.print("Your choice: ");
            String toppingChoice = scan.nextLine();
 
            String toppingsName = "";
@@ -622,6 +626,7 @@ public class UserInterface {
            System.out.println("6. Vinaigrette");
            System.out.println("7. Ranch");
 
+           System.out.print("Your choice: ");
            String sauceChoice = scan.nextLine();
 
            String sauceName = "";
@@ -665,31 +670,95 @@ public class UserInterface {
    //Special Orders
 //Make the specialty Sandwiches able to be edit just in case they want to change things
     public void specialtySandwich(Order order){
-        System.out.println("Special Sandwiches (Only medium and only toasted)");
-        System.out.println("0. Exit");
-        System.out.println("1. BLT");
-        System.out.println("2. Philly Cheese Steak");
-        System.out.print("Your pick: ");
 
-        String yourPick = scan.nextLine();
+        Sandwich sandwich = null;
+        boolean isDone = false;
 
-        switch (yourPick){
-            case "0":
-                System.out.println("No special sandwich returning back to the order screen.");
-                break;
-            case "1":
-                System.out.println("Picking BLT");
-                order.BLT();
-                break;
-            case "2":
-                System.out.println("Picking Philly Cheese");
-                order.PhillyCheeseSteak();
-                break;
-            default:
-                System.out.println("Invalid choice.");
-                break;
+        while (!isDone) {
+            System.out.println("Special Sandwiches (Only medium and only toasted)");
+            System.out.println("0. Exit");
+            System.out.println("1. BLT");
+            System.out.println("2. Philly Cheese Steak");
+            System.out.print("Your pick: ");
 
+            String yourPick = scan.nextLine();
+
+            switch (yourPick) {
+                case "0":
+                    System.out.println("No special sandwich returning back to the order screen.");
+                    return;
+                case "1":
+                    System.out.println("Picking BLT");
+                    System.out.println("Would you like to make changes or keep it how it is?");
+                    sandwich = order.BLT();
+                    isDone = true;
+                    break;
+                case "2":
+                    System.out.println("Picking Philly Cheese");
+                    System.out.println("Would you like to make changes or keep it how it is?");
+                    sandwich = order.PhillyCheeseSteak();
+                    isDone = true;
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+                    break;
+            }
+        }
+
+        modifySandwich(sandwich);
+    }
+
+    public void modifySandwich(Sandwich sandwich){
+        boolean isFinished = false;
+
+        while(!isFinished){
+            System.out.println("Your Speciality Sandwich:");
+            System.out.println(sandwich);
+
+            System.out.println("What would you like to change?");
+            System.out.println("0. Done");
+            System.out.println("1. Change Bread");
+            System.out.println("2. Change size");
+            System.out.println("3. Change Toasted Option");
+
+            System.out.print("Your choice: ");
+            String choice = scan.nextLine();
+
+            switch (choice){
+                case "0":
+                    isFinished = true;
+                    break;
+                case "1":
+                    System.out.println("Enter new bread type:");
+                    String breadType = scan.nextLine();
+                    sandwich.setBreadType(breadType);
+                    break;
+
+                case "2":
+                    System.out.println("Enter new size:");
+                    String size = scan.nextLine();
+                    sandwich.setSize(size);
+                    break;
+
+                case "3":
+                    System.out.println("Would you like it toasted? Y/N");
+                    String toasted = scan.nextLine();
+
+                    if (toasted.equalsIgnoreCase("Y")) {
+                        sandwich.setToasted(true);
+                    } else if (toasted.equalsIgnoreCase("N")) {
+                        sandwich.setToasted(false);
+                    } else {
+                        System.out.println("Invalid choice.");
+                    }
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+                    break;
+            }
         }
     }
+
 
 }
