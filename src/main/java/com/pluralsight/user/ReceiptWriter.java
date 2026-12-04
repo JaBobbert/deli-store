@@ -21,7 +21,7 @@ public class ReceiptWriter {
     private Scanner scan = new Scanner(System.in);
 
     public void receiptCreator(Order order){
-        System.out.print("Enter your name for the order. ");
+        System.out.print("Enter your name for the order: ");
         String name = scan.nextLine();
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter("receipts/" + FILE_NAME + "_" + name +".txt"));
