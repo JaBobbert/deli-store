@@ -49,7 +49,7 @@ public class Order extends Product {
     }
 
     public void BLT(){
-        Sandwich sandwich = new Sandwich("White", "Medium", true);
+        Sandwich sandwich = new Sandwich("Medium", "White", true);
         Meat meat = new Meat("Medium", "Bacon", false);
         Cheese cheese = new Cheese("Medium", "Cheddar", false);
         RegularTopping topping1 = new RegularTopping("Lettuce");
@@ -66,7 +66,7 @@ public class Order extends Product {
     }
 
     public void PhillyCheeseSteak(){
-        Sandwich sandwich = new Sandwich("White", "Medium", true);
+        Sandwich sandwich = new Sandwich("Medium", "White", true);
         Meat meat = new Meat("Medium", "Steak", false);
         Cheese cheese = new Cheese("Medium", "American", false);
         RegularTopping topping1 = new RegularTopping("Peppers");

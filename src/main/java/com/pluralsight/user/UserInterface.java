@@ -214,7 +214,7 @@ public class UserInterface {
                 System.out.println("Invalid option.");
             }
         }
-        Sandwich sandwich = new Sandwich(breadType, size, isToasted);
+        Sandwich sandwich = new Sandwich(size, breadType, isToasted);
 
         boolean complete = false;
         while (!complete){
@@ -332,7 +332,7 @@ public class UserInterface {
                    break;
            }
        }
-           Drink drink = new Drink(flavor, size);
+           Drink drink = new Drink(size, flavor);
            order.addProduct(drink);
 
            System.out.println("A " + size + " " + flavor + " added to your order.");

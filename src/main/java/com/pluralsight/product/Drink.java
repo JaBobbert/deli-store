@@ -6,7 +6,7 @@ public class Drink extends Product{
     private String flavor;
     private String size;
 
-    public Drink(String flavor, String size) {
+    public Drink(String size, String flavor) {
         this.flavor = flavor;
         this.size = size;
     }

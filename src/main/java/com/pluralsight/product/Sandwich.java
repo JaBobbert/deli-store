@@ -13,7 +13,7 @@ public class Sandwich extends Product{
     private BigDecimal basePrice;
     private ArrayList<Topping> toppings;
 
-    public Sandwich(String breadType, String size, boolean isToasted) {
+    public Sandwich(String size, String breadType, boolean isToasted) {
         this.breadType = breadType;
         this.size = size;
         this.isToasted = isToasted;
